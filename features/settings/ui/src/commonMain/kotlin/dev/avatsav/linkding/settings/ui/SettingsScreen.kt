@@ -213,7 +213,7 @@ private fun LinkdingSettings(
                 Res.string.settings_local_network_allowed
               opensSettings -> Res.string.settings_local_network_open_settings
               else -> Res.string.settings_local_network_allow
-            }
+            },
           ),
         clickable = state.localNetworkAccess == LocalNetworkAccess.State.Required,
         onClick = onLocalNetworkAccessClick,
@@ -320,8 +320,8 @@ fun ResetConfirmationDialog(
       Text(
         stringResource(
           if (blocked) Res.string.settings_pending_reset_blocked
-          else Res.string.settings_confirm_reset_message
-        )
+          else Res.string.settings_confirm_reset_message,
+        ),
       )
     },
     onDismissRequest = onDismiss,

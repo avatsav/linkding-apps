@@ -53,7 +53,7 @@ class LinkdingRoomDatabaseTest {
 
       pagingDao.refresh(listOf(bookmark(id = 1, title = "one"), bookmark(id = 2, title = "two")))
       pagingDao.append(
-        listOf(bookmark(id = 2, title = "two updated"), bookmark(id = 3, title = "three"))
+        listOf(bookmark(id = 2, title = "two updated"), bookmark(id = 3, title = "three")),
       )
 
       pagingDao.countBookmarks() shouldBe 3
@@ -70,7 +70,7 @@ class LinkdingRoomDatabaseTest {
       pagingDao.refresh(
         (40L downTo 1L).map { id ->
           bookmark(id, "Cached $id").copy(added = Instant.fromEpochSeconds(1_700_000_000 + id))
-        }
+        },
       )
       val activeSource = pagingDao.bookmarksPagingSource()
       val invalidated = CompletableDeferred<Unit>()
@@ -81,7 +81,7 @@ class LinkdingRoomDatabaseTest {
             key = null,
             loadSize = 20,
             placeholdersEnabled = false,
-          )
+          ),
         ) as PagingSource.LoadResult.Page
       val uploaded =
         bookmark(41, "Just uploaded").copy(added = Instant.fromEpochSeconds(1_700_000_041))
@@ -95,7 +95,7 @@ class LinkdingRoomDatabaseTest {
             anchorPosition = 0,
             config = PagingConfig(pageSize = 20, initialLoadSize = 20),
             leadingPlaceholderCount = 0,
-          )
+          ),
         )
       pagingDao.loadBookmarks(loadSize = 20, key = refreshKey).first().id shouldBe uploaded.id
       pagingDao.countBookmarks() shouldBe 41
@@ -115,7 +115,7 @@ class LinkdingRoomDatabaseTest {
             bookmark(100, "Half second").copy(added = halfSecond),
             bookmark(500, "Older import").copy(added = Instant.parse("2026-03-13T10:00:00Z")),
             bookmark(101, "Same timestamp").copy(added = halfSecond),
-          )
+          ),
         )
         pagingDao.loadBookmarks().map(Bookmark::id) shouldContainExactly
           listOf(101L, 100L, 300L, 500L)
@@ -134,7 +134,7 @@ class LinkdingRoomDatabaseTest {
       val source = pagingDao.bookmarksPagingSource()
       val initialPage =
         source.load(
-          PagingSource.LoadParams.Refresh(key = null, loadSize = 20, placeholdersEnabled = true)
+          PagingSource.LoadParams.Refresh(key = null, loadSize = 20, placeholdersEnabled = true),
         ) as PagingSource.LoadResult.Page
       val state =
         PagingState(
@@ -167,7 +167,7 @@ class LinkdingRoomDatabaseTest {
             key = null,
             loadSize = config.initialLoadSize,
             placeholdersEnabled = true,
-          )
+          ),
         ) as PagingSource.LoadResult.Page
       pagingDao.append((20L downTo 1L).map(::row))
       val refreshKey =
@@ -177,7 +177,7 @@ class LinkdingRoomDatabaseTest {
             anchorPosition = 0,
             config = config,
             leadingPlaceholderCount = 0,
-          )
+          ),
         )
       val refreshed = pagingDao.loadBookmarks(loadSize = config.initialLoadSize, key = refreshKey)
       refreshed.map(Bookmark::id) shouldContainExactly initialPage.data.map(Bookmark::id)
@@ -200,7 +200,7 @@ class LinkdingRoomDatabaseTest {
               key = offset,
               loadSize = config.initialLoadSize,
               placeholdersEnabled = true,
-            )
+            ),
           ) as PagingSource.LoadResult.Page
         val mappedPage =
           PagingSource.LoadResult.Page(
@@ -282,7 +282,7 @@ class LinkdingRoomDatabaseTest {
             key = key,
             loadSize = loadSize,
             placeholdersEnabled = false,
-          )
+          ),
         )
 
       (result as PagingSource.LoadResult.Page).data

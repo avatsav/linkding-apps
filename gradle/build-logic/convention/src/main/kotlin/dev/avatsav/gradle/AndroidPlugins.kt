@@ -23,7 +23,12 @@ class AndroidApplicationPlugin : Plugin<Project> {
 private fun Project.configureAndroidApplication() {
   extensions.configure<ApplicationExtension> {
     val targetSdkVersion = findVersion("targetSdk").toInt()
-    compileSdk = findVersion("compileSdk").toInt()
+    compileSdk {
+      version =
+        release(findVersion("compileSdk").toInt()) {
+          minorApiLevel = findVersion("compileSdkMinor").toInt()
+        }
+    }
     defaultConfig {
       minSdk = findVersion("minSdk").toInt()
       targetSdk = targetSdkVersion

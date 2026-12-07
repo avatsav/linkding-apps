@@ -21,7 +21,7 @@ interface LinkdingBookmarksApi {
   suspend fun getBookmark(id: Long): Result<LinkdingBookmark, LinkdingError>
 
   suspend fun saveBookmark(
-    request: LinkdingSaveBookmarkRequest
+    request: LinkdingSaveBookmarkRequest,
   ): Result<LinkdingBookmark, LinkdingError>
 
   suspend fun updateBookmark(

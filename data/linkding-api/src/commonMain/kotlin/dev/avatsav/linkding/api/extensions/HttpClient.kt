@@ -15,19 +15,19 @@ import kotlinx.io.IOException
 import kotlinx.serialization.SerializationException
 
 internal suspend inline fun <reified T, reified E> HttpClient.get(
-  block: HttpRequestBuilder.() -> Unit
+  block: HttpRequestBuilder.() -> Unit,
 ) = request<T, E>(HttpMethod.Get, block)
 
 internal suspend inline fun <reified T, reified E> HttpClient.post(
-  block: HttpRequestBuilder.() -> Unit
+  block: HttpRequestBuilder.() -> Unit,
 ) = request<T, E>(HttpMethod.Post, block)
 
 internal suspend inline fun <reified T, reified E> HttpClient.delete(
-  block: HttpRequestBuilder.() -> Unit
+  block: HttpRequestBuilder.() -> Unit,
 ) = request<T, E>(HttpMethod.Delete, block)
 
 internal suspend inline fun <reified T, reified E> HttpClient.patch(
-  block: HttpRequestBuilder.() -> Unit
+  block: HttpRequestBuilder.() -> Unit,
 ) = request<T, E>(HttpMethod.Patch, block)
 
 @Suppress("TooGenericExceptionCaught")

@@ -21,7 +21,7 @@ import androidx.core.net.toUri
 
 @Composable
 actual fun rememberLocalNetworkPermissionRequest(
-  onResult: (Boolean) -> Unit
+  onResult: (Boolean) -> Unit,
 ): LocalNetworkPermissionRequest {
   val activity = checkNotNull(LocalActivity.current)
   val latestOnResult by rememberUpdatedState(onResult)
@@ -60,7 +60,7 @@ actual fun rememberLocalNetworkPermissionRequest(
           Intent(
             Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
             "package:${activity.packageName}".toUri(),
-          )
+          ),
         )
       else -> {
         preferences.edit().putBoolean("requested", true).apply()

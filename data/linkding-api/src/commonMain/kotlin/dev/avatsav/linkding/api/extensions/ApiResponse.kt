@@ -27,11 +27,11 @@ internal fun <T> ApiResponse<T, LinkdingErrorResponse>.toLinkdingResult():
             LinkdingError.Other(
               derivedErrorMessage("Unknown"),
               requestMayHaveSucceeded = true,
-            )
+            ),
           )
       }
   }
 
 internal fun ApiResponse.Error<LinkdingErrorResponse>.derivedErrorMessage(
-  default: String = ""
+  default: String = "",
 ): String = body?.detail ?: message ?: default

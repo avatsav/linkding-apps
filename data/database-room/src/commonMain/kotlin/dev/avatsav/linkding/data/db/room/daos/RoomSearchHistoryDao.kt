@@ -26,7 +26,7 @@ abstract class RoomSearchHistoryDao {
   @Query("DELETE FROM search_history") abstract suspend fun deleteAll()
 
   @Query(
-    "DELETE FROM search_history WHERE id NOT IN (SELECT id FROM search_history ORDER BY modified DESC LIMIT :limit)"
+    "DELETE FROM search_history WHERE id NOT IN (SELECT id FROM search_history ORDER BY modified DESC LIMIT :limit)",
   )
   abstract suspend fun pruneToLimit(limit: Long)
 

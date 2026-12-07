@@ -68,7 +68,7 @@ class AddBookmarkPresenterTest {
           urlHost = "example.com",
           title = "Old match",
           description = "",
-        )
+        ),
       )
       runCurrent()
       assertEquals(listOf(oldUrl), repository.checkedUrls, "New URL is still debouncing")

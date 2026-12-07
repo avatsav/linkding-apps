@@ -34,7 +34,12 @@ private fun Project.configureKmpPlugin() {
     iosSimulatorArm64()
 
     extensions.configure<KotlinMultiplatformAndroidLibraryExtension> {
-      compileSdk = findVersion("compileSdk").toInt()
+      compileSdk {
+        version =
+          release(findVersion("compileSdk").toInt()) {
+            minorApiLevel = findVersion("compileSdkMinor").toInt()
+          }
+      }
       minSdk = findVersion("minSdk").toInt()
       namespace = "dev.avatsav.linkding.${path.substring(1).replace(":", ".").replace("-", "_")}"
 

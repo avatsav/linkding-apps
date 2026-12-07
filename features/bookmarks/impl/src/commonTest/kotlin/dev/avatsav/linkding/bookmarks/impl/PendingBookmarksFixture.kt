@@ -37,7 +37,7 @@ internal class PendingBookmarksFixture {
     PendingBookmarksCoordinator(
       object : ConnectivityObserver {
         override val observeIsOnline = online
-      }
+      },
     )
 
   fun newQueue(config: ApiConfig = initialConfig) =
@@ -204,13 +204,13 @@ internal class PendingBookmarksFixture {
             LinkdingCheckUrlResponse(
               existing,
               LinkdingCheckUrlResponse.Metadata(url, null, null),
-            )
+            ),
           )
       }
     }
 
     override suspend fun saveBookmark(
-      request: LinkdingSaveBookmarkRequest
+      request: LinkdingSaveBookmarkRequest,
     ): Result<LinkdingBookmark, LinkdingError> {
       sent += request
       onSave()
@@ -222,7 +222,7 @@ internal class PendingBookmarksFixture {
           title = request.title.orEmpty(),
           notes = request.notes.orEmpty(),
           tagNames = request.tagNames,
-        )
+        ),
       )
     }
 
@@ -251,7 +251,7 @@ internal class PendingBookmarksFixture {
             notes = request.notes ?: bookmark.notes,
             tagNames = request.tagNames ?: bookmark.tagNames,
           )
-          .also { existing = it }
+          .also { existing = it },
       )
     }
 

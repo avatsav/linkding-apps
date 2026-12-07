@@ -63,7 +63,7 @@ class LinkdingBookmarksRepository(
     pendingBookmarks.create(saveBookmark)
 
   override suspend fun updateBookmark(
-    updateBookmark: UpdateBookmark
+    updateBookmark: UpdateBookmark,
   ): Result<Bookmark, BookmarkError> {
     val request = bookmarkMapper.map(updateBookmark)
     val result =

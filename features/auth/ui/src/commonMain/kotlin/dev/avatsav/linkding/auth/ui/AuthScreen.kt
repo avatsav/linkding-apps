@@ -75,7 +75,7 @@ fun AuthScreen(presenter: AuthPresenter, modifier: Modifier = Modifier) {
   val form = rememberAuthFormState()
   val permissionRequest = rememberLocalNetworkPermissionRequest { granted ->
     eventSink(
-      AuthUiEvent.LocalNetworkPermissionResult(granted, form.consumePermissionResult(granted))
+      AuthUiEvent.LocalNetworkPermissionResult(granted, form.consumePermissionResult(granted)),
     )
   }
 
@@ -160,8 +160,9 @@ internal fun AuthScreen(
         ) {
           Text(
             stringResource(
-              if (opensSettings) Res.string.auth_open_app_settings else Res.string.auth_allow_access
-            )
+              if (opensSettings) Res.string.auth_open_app_settings
+              else Res.string.auth_allow_access,
+            ),
           )
         }
       }

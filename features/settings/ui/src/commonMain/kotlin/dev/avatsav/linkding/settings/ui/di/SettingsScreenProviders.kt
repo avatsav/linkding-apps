@@ -15,7 +15,7 @@ interface SettingsScreenProviders {
   @IntoSet
   @Provides
   fun provideSettingsEntryProviderScope(
-    presenter: () -> SettingsPresenter
+    presenter: () -> SettingsPresenter,
   ): RouteEntryProviderScope = {
     entry<Route.Settings> { SettingsScreen(retainPresenter { presenter() }) }
   }

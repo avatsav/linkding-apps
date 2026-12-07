@@ -187,7 +187,7 @@ class AddBookmarkPresenter(
               description = event.description,
               notes = event.notes,
               tags = event.tags.toSet(),
-            )
+            ),
           )
           .map { true }
       else -> addBookmark(fields).map { true }

@@ -7,7 +7,7 @@ import androidx.compose.runtime.retain.retain
 /** Retains a presenter and closes it when retired */
 @Composable
 inline fun <reified P : MoleculePresenter<*, *, *>> retainPresenter(
-  noinline calculation: () -> P
+  noinline calculation: () -> P,
 ): P {
   return retain { RetainedPresenterObserver(calculation()) }.value
 }

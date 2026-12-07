@@ -87,7 +87,7 @@ class PendingBookmarksDatabaseTest {
           val entity = element.jsonObject
           val name = entity.getValue("tableName").jsonPrimitive.content
           connection.execSQL(
-            entity.getValue("createSql").jsonPrimitive.content.replace("\${TABLE_NAME}", name)
+            entity.getValue("createSql").jsonPrimitive.content.replace("\${TABLE_NAME}", name),
           )
           entity.getValue("indices").jsonArray.forEach { index ->
             connection.execSQL(
@@ -95,7 +95,7 @@ class PendingBookmarksDatabaseTest {
                 .getValue("createSql")
                 .jsonPrimitive
                 .content
-                .replace("\${TABLE_NAME}", name)
+                .replace("\${TABLE_NAME}", name),
             )
           }
         }
@@ -103,7 +103,7 @@ class PendingBookmarksDatabaseTest {
           connection.execSQL(it.jsonPrimitive.content)
         }
         connection.execSQL(
-          "INSERT INTO search_history (query, modified) VALUES ('retained', '2026-03-14T10:00:00Z')"
+          "INSERT INTO search_history (query, modified) VALUES ('retained', '2026-03-14T10:00:00Z')",
         )
         connection.execSQL("PRAGMA user_version = 1")
       }

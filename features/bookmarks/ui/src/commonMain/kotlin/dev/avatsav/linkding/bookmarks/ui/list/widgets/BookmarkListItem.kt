@@ -63,7 +63,7 @@ internal fun BookmarkRow(
       modifier =
         Modifier.background(
             if (selected) MaterialTheme.colorScheme.primaryContainer
-            else MaterialTheme.colorScheme.surface
+            else MaterialTheme.colorScheme.surface,
           )
           .combinedClickable(onClick = onClick, onLongClick = onLongClick)
           .padding(16.dp)

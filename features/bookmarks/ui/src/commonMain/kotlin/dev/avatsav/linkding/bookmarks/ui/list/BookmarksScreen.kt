@@ -213,7 +213,7 @@ private fun BookmarksScreen(
               onClick = {
                 searchTextFieldState.clearText()
                 currentEventSink(BookmarksUiEvent.ClearSearch)
-              }
+              },
             ) {
               Icon(
                 imageVector = Icons.Default.Close,
@@ -464,7 +464,7 @@ private fun RowScope.SavedBookmarkActions(
       if (bookmark.archived) Icons.Filled.Unarchive else Icons.Filled.Archive,
       contentDescription =
         stringResource(
-          if (bookmark.archived) Res.string.bookmarks_unarchive else Res.string.bookmarks_archive
+          if (bookmark.archived) Res.string.bookmarks_unarchive else Res.string.bookmarks_archive,
         ),
     )
   }

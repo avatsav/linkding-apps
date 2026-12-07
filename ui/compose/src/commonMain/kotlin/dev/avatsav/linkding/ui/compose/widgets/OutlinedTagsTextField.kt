@@ -143,7 +143,7 @@ private fun OutlinedTagsTextField(
                 tagsValue.addTag(Tag(tagText))
                 onTextValueChange(TextFieldValue())
               }
-            }
+            },
           ),
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         interactionSource = interactionSource,

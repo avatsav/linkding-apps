@@ -30,7 +30,7 @@ actual interface RoomPlatformProviders {
           withIntermediateDirectories = true,
           attributes = null,
           error = null,
-        )
+        ),
       ) {
         "Failed to create Room database directory at $appSupportPath"
       }

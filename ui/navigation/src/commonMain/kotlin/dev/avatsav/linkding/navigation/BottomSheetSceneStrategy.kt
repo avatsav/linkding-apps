@@ -32,9 +32,9 @@ internal class BottomSheetScene<T : Any>(
   override val key: T,
   override val previousEntries: List<NavEntry<T>>,
   override val overlaidEntries: List<NavEntry<T>>,
-  private val entry: NavEntry<T>,
-  private val config: BottomSheetConfig,
-  private val onBack: () -> Unit,
+  entry: NavEntry<T>,
+  config: BottomSheetConfig,
+  onBack: () -> Unit,
 ) : OverlayScene<T> {
 
   override val entries: List<NavEntry<T>> = listOf(entry)
@@ -103,11 +103,11 @@ class BottomSheetSceneStrategy<T : Any> : SceneStrategy<T> {
      * @param modalBottomSheetProperties Properties for the modal bottom sheet.
      */
     fun bottomSheet(
-      modalBottomSheetProperties: ModalBottomSheetProperties = ModalBottomSheetProperties()
+      modalBottomSheetProperties: ModalBottomSheetProperties = ModalBottomSheetProperties(),
     ): Map<String, Any> =
       mapOf(
         BOTTOM_SHEET_KEY to
-          BottomSheetConfig(modalBottomSheetProperties = modalBottomSheetProperties)
+          BottomSheetConfig(modalBottomSheetProperties = modalBottomSheetProperties),
       )
 
     /**
@@ -117,14 +117,14 @@ class BottomSheetSceneStrategy<T : Any> : SceneStrategy<T> {
      * @param modalBottomSheetProperties Properties for the modal bottom sheet.
      */
     fun bottomSheetExpanded(
-      modalBottomSheetProperties: ModalBottomSheetProperties = ModalBottomSheetProperties()
+      modalBottomSheetProperties: ModalBottomSheetProperties = ModalBottomSheetProperties(),
     ): Map<String, Any> =
       mapOf(
         BOTTOM_SHEET_KEY to
           BottomSheetConfig(
             skipPartiallyExpanded = true,
             modalBottomSheetProperties = modalBottomSheetProperties,
-          )
+          ),
       )
 
     internal const val BOTTOM_SHEET_KEY = "bottomsheet"

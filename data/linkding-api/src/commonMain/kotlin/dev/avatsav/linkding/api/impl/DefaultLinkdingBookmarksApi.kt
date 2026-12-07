@@ -47,7 +47,7 @@ internal class DefaultLinkdingBookmarksApi(private val httpClient: HttpClient) :
       .toLinkdingResult()
 
   override suspend fun saveBookmark(
-    request: LinkdingSaveBookmarkRequest
+    request: LinkdingSaveBookmarkRequest,
   ): Result<LinkdingBookmark, LinkdingError> =
     httpClient
       .post<LinkdingBookmark, LinkdingErrorResponse> {

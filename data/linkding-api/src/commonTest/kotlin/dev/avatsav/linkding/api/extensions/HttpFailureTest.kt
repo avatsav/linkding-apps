@@ -66,7 +66,7 @@ class HttpFailureTest {
     val client = HttpClient(MockEngine { request -> throw HttpRequestTimeoutException(request) })
     try {
       assertIs<ApiResponse.ConnectivityError>(
-        client.get<String, LinkdingErrorResponse> { url("https://example.com") }
+        client.get<String, LinkdingErrorResponse> { url("https://example.com") },
       )
     } finally {
       client.close()

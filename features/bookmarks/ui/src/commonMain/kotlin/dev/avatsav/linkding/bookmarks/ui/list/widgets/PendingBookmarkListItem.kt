@@ -86,7 +86,7 @@ fun PendingBookmarkListItem(
             else
               stringResource(
                 if (needsAttention) Res.string.pending_bookmark_attention
-                else Res.string.pending_bookmark_upload
+                else Res.string.pending_bookmark_upload,
               ),
           tint =
             if (needsAttention) MaterialTheme.colorScheme.error

@@ -1,6 +1,5 @@
 plugins {
   id("convention.kmp.lib")
-  alias(libs.plugins.ksp)
 }
 
 kotlin {

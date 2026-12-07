@@ -12,14 +12,21 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout sources
-        uses: actions/checkout@v6
+        # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        # v6.3.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         with:
           distribution: 'zulu'
           java-version: 21
+          problem-matcher: true
+      - name: Install Android SDK Platform 37.1
+        run: sdkmanager 'platforms;android-37.1'
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+        # v6.4.1
+        uses:
+          gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
         with:
           cache-disabled: true
       - name: Ktfmt

@@ -111,7 +111,7 @@ internal fun AddBookmark(
         listSaver<TagsTextFieldValue, String>(
           save = { value -> value.tags.map { it.value } },
           restore = { names -> TagsTextFieldValue().apply { replaceAll(names) } },
-        )
+        ),
     ) {
       TagsTextFieldValue()
     }

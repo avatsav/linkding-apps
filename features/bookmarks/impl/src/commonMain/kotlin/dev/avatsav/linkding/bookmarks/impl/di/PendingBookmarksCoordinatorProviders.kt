@@ -12,6 +12,6 @@ interface PendingBookmarksCoordinatorProviders {
   @Provides
   @SingleIn(AppScope::class)
   fun providePendingBookmarksCoordinator(
-    connectivity: ConnectivityObserver
+    connectivity: ConnectivityObserver,
   ): PendingBookmarksCoordinator = PendingBookmarksCoordinator(connectivity)
 }

@@ -62,7 +62,7 @@ class AddBookmarkInitializationTest {
       state =
         state.copy(
           pendingBookmark =
-            state.pendingBookmark!!.copy(bookmark = draft.copy(title = "Later database title"))
+            state.pendingBookmark!!.copy(bookmark = draft.copy(title = "Later database title")),
         )
     }
     compose.onNodeWithText("Save").performClick()
@@ -78,7 +78,8 @@ class AddBookmarkInitializationTest {
     compose.runOnIdle {
       state =
         state.copy(
-          pendingBookmark = state.pendingBookmark?.copy(state = PendingBookmark.State.AlreadyExists)
+          pendingBookmark =
+            state.pendingBookmark?.copy(state = PendingBookmark.State.AlreadyExists),
         )
     }
     compose.onNodeWithText("Bookmark already exists").assertExists()

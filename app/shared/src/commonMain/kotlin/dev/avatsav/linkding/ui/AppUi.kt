@@ -103,7 +103,7 @@ class DefaultAppUi(
               builder = {
                 baseRouteEntryScope.forEach { builder -> this.builder() }
                 userScopeRouteEntryScope.forEach { builder -> this.builder() }
-              }
+              },
             ),
           predictivePopTransitionSpec = predictivePopTransitionSpec(),
         )

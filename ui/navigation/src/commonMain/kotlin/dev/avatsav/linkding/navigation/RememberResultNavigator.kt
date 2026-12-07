@@ -24,7 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
  */
 @Composable
 inline fun <reified R, reified T : NavResult> rememberResultNavigator(
-  noinline onResult: (T) -> Unit
+  noinline onResult: (T) -> Unit,
 ): RouteNavigator<R> where R : Route, R : RouteWithResult<T> {
   val navigator = LocalNavigator.current
   val resultHandler = LocalNavigationResultHandler.current

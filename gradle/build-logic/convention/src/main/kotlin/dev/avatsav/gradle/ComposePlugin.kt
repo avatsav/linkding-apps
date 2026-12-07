@@ -17,7 +17,7 @@ class ComposePlugin : Plugin<Project> {
       extensions.configure<ComposeCompilerGradlePluginExtension> {
         includeSourceInformation.set(true)
         stabilityConfigurationFiles.addAll(
-          rootProject.layout.projectDirectory.file("compose-stability.conf")
+          rootProject.layout.projectDirectory.file("compose-stability.conf"),
         )
         val reportsDir = layout.buildDirectory.dir("compose-reports")
         reportsDestination.set(reportsDir)

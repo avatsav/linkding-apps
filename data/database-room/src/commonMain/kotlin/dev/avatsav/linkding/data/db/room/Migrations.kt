@@ -24,7 +24,7 @@ val MIGRATION_1_2 =
         `state` TEXT NOT NULL,
         `lastError` TEXT
       )
-    """
+    """,
       )
     }
   }

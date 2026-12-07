@@ -83,7 +83,7 @@ class BookmarksPresenter(
             category = bookmarkCategory,
             tags = selectedTags.toList(),
             pagingConfig = PagingConfig(initialLoadSize = 20, pageSize = 20),
-          )
+          ),
         )
         value = observeBookmarks.flow.cachedIn(presenterScope)
       }
@@ -121,8 +121,8 @@ class BookmarksPresenter(
               saveSearchState(
                 param =
                   SaveSearchStateInteractor.Params(
-                    SearchHistory(query = event.query, modified = Clock.System.now())
-                  )
+                    SearchHistory(query = event.query, modified = Clock.System.now()),
+                  ),
               )
             }
           }
@@ -178,7 +178,7 @@ class BookmarksPresenter(
 
         is Delete -> {
           actionHandler.scheduleAction(
-            PendingAction.Delete(bookmarkId = event.bookmark.id, bookmark = event.bookmark)
+            PendingAction.Delete(bookmarkId = event.bookmark.id, bookmark = event.bookmark),
           )
         }
 

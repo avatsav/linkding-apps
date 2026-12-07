@@ -85,7 +85,7 @@ private fun TagsContent(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            scrolledContainerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(16.dp)
+            scrolledContainerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(16.dp),
           ),
         scrollBehavior = scrollBehavior,
       )

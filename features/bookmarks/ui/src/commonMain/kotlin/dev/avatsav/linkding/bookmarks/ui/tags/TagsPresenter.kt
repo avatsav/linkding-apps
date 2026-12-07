@@ -36,7 +36,7 @@ class TagsPresenter(
     val tagsFlow: Flow<PagingData<Tag>> by
       produceState(emptyFlow()) {
         observeTags(
-          ObserveTags.Param(emptyList(), PagingConfig(initialLoadSize = 100, pageSize = 100))
+          ObserveTags.Param(emptyList(), PagingConfig(initialLoadSize = 100, pageSize = 100)),
         )
         value = observeTags.flow.cachedIn(presenterScope)
       }

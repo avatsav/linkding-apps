@@ -26,7 +26,7 @@ abstract class LocalNetworkAccess {
       emit(State.NotRequired)
     } else {
       emitAll(
-        permissionGranted.map { if (it) State.Granted else State.Required }.distinctUntilChanged()
+        permissionGranted.map { if (it) State.Granted else State.Required }.distinctUntilChanged(),
       )
     }
   }

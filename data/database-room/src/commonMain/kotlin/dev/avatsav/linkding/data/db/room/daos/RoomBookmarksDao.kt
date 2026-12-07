@@ -43,7 +43,7 @@ abstract class RoomBookmarksDao {
         added = :added,
         modified = :modified
       WHERE linkding_id = :linkdingId
-    """
+    """,
   )
   @Suppress("LongParameterList")
   protected abstract suspend fun updateExisting(

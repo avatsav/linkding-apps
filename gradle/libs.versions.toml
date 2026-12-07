@@ -1,23 +1,24 @@
 [versions]
-agp = "9.4.0"
-kotlin = "2.4.20" # https://github.com/JetBrains/kotlin/releases
+agp = "9.5.3"
+kotlin = "2.5.0" # https://github.com/JetBrains/kotlin/releases
 coroutines = "1.11.0" # https://github.com/Kotlin/kotlinx.coroutines/releases
-serialization = "1.11.0"
+serialization = "1.13.0"
 datetime = "0.8.0"
 atomicfu = "0.33.0"
-ksp = "2.3.12" # https://github.com/google/ksp/releases
-ktmft = "0.27.0"
-detekt = "2.0.0-alpha.6"
+ksp = "2.3.15" # https://github.com/google/ksp/releases
+ktmft = "0.29.0"
+detekt = "2.0.0-alpha.7"
 multiplatform-settings = "1.3.0"
-ktor = "3.5.2"
-compose-multiplatform = "1.12.0" # https://github.com/JetBrains/compose-multiplatform/releases
-compose-material3 = "1.12.0-alpha03"
+ktor = "3.6.2"
+compose-multiplatform = "1.13.0" # https://github.com/JetBrains/compose-multiplatform/releases
+compose-runtime-retain = "1.13.1"
+compose-material3 = "1.13.0"
 compose-lifecycle = "2.11.0"
-compose-navigation3 = "1.1.1"
+compose-navigation3 = "1.2.0"
 compose-navigationEvent = "1.1.0"
-compose-material3Adaptive = "1.3.0-rc01"
+compose-material3Adaptive = "1.3.0"
 compose-materialIconsExtended = "1.7.3"
-paging = "3.5.1"
+paging = "3.5.3"
 kotlinResult = "2.3.1"
 appcompat = "1.8.0"
 androidxActivity = "1.13.0"
@@ -25,12 +26,13 @@ room3 = "3.0.3"
 sqlite = "2.7.1"
 stately = "2.1.0"
 kotlinPoet = "2.4.0"
-kotest = "6.2.5"
-metro = "1.4.3" # https://github.com/ZacSweers/metro/releases
-molecule = "2.2.0"
-gradleVersions = "0.54.0"
+kotest = "6.2.7"
+metro = "1.6.1" # https://github.com/ZacSweers/metro/releases
+molecule = "2.3.0"
+gradleVersions = "0.67.0"
 
 compileSdk = "37"
+compileSdkMinor = "1"
 minSdk = "30"
 targetSdk = "37"
 jvmToolchain = "21"
@@ -55,13 +57,13 @@ gradleVersions = { id = "com.github.ben-manes.versions", version.ref = "gradleVe
 androidx-activity = { module = "androidx.activity:activity", version.ref = "androidxActivity" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
-androidx-core = "androidx.core:core-ktx:1.19.0"
+androidx-core = "androidx.core:core-ktx:1.19.1"
 androidx-splashscreen = "androidx.core:core-splashscreen:1.2.0"
 androidx-browser = "androidx.browser:browser:1.10.0"
 androidx-preference = "androidx.preference:preference-ktx:1.2.1"
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
-compose-runtime-retain = { module = "org.jetbrains.compose.runtime:runtime-retain", version.ref = "compose-multiplatform" }
+compose-runtime-retain = { module = "androidx.compose.runtime:runtime-retain", version.ref = "compose-runtime-retain" }
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
 compose-ui-test-junit4 = { module = "org.jetbrains.compose.ui:ui-test-junit4", version.ref = "compose-multiplatform" }
@@ -122,7 +124,7 @@ turbine = "app.cash.turbine:turbine:1.2.1"
 kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 
 molecule = { module = "app.cash.molecule:molecule-runtime", version.ref = "molecule" }
-detektComposeRules = "io.nlopez.compose.rules:detekt:0.6.6"
+detektComposeRules = "io.nlopez.compose.rules:detekt:0.6.10"
 
 metro-android = { module = "dev.zacsweers.metro:metrox-android", version.ref = "metro" }
 
@@ -136,4 +138,4 @@ ksp-gradlePlugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.g
 ktfmt-gradlePlugin = { module = "com.ncorti.ktfmt.gradle:plugin", version.ref = "ktmft" }
 detekt-gradlePlugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 metro-gradlePlugin = { module = "dev.zacsweers.metro:gradle-plugin", version.ref = "metro" }
-gradleVersions-gradlePlugin = { module = "com.github.ben-manes:gradle-versions-plugin", version.ref = "gradleVersions" }
+gradleVersions-gradlePlugin = { module = "io.github.ben-manes:gradle-versions-plugin", version.ref = "gradleVersions" }

@@ -122,7 +122,7 @@ class PendingBookmarkActionsTest {
   fun `clearing selection keeps actions in place until the exit finishes`() {
     var pending by
       mutableStateOf<PendingBookmark?>(
-        pendingBookmark().copy(state = PendingBookmark.State.AlreadyExists)
+        pendingBookmark().copy(state = PendingBookmark.State.AlreadyExists),
       )
     setActions(item = { pending })
     val overwrite = compose.onNodeWithText("Overwrite")

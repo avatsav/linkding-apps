@@ -10,7 +10,7 @@ object TestRoutes {
 
   fun routeWithParam(id: Long) =
     Route.AddBookmark.Shared(
-      url = "https://example.com/$id"
+      url = "https://example.com/$id",
     ) // key = "Shared(url=https://example.com/$id)"
 
   fun resultRoute(selectedTagIds: Set<Long> = emptySet()) =

@@ -29,7 +29,7 @@ fun OffsetStatusBar(modifier: Modifier = Modifier, content: @Composable () -> Un
         val placeable = measurable.measure(newConstraints)
 
         layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
-      }
+      },
   ) {
     content()
   }
